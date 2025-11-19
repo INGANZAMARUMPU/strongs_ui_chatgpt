@@ -1,15 +1,11 @@
 {% extends "layout.html" %}
 {% block content %}
-<div class="col-md-4 offset-md-4">
-  <div class="card">
-    <div class="card-header">Connexion</div>
-    <div class="card-body">
-      <form method="POST">
-        <input class="form-control mb-2" name="username" placeholder="Utilisateur">
-        <input class="form-control mb-2" name="password" type="password" placeholder="Mot de passe">
-        <button class="btn btn-primary w-100">Connexion</button>
-      </form>
-    </div>
-  </div>
+<div class="max-w-sm mx-auto mt-20 bg-white p-6 shadow rounded">
+<h1 class="text-xl font-bold mb-4">Connexion</h1>
+<form method="POST">
+    <input class="border p-2 w-full mb-3" name="username" placeholder="Utilisateur">
+    <input type="password" class="border p-2 w-full mb-3" name="password" placeholder="Mot de passe">
+    <button class="w-full bg-blue-600 text-white p-2 rounded">Entrer</button>
+</form>
 </div>
 {% endblock %}

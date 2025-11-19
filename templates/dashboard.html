@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Connexions IPsec</h1>
+
+<table class="bg-white w-full shadow rounded">
+<tr class="bg-gray-200">
+    <th class="p-2 text-left">Nom</th>
+    <th class="p-2 text-left">Infos</th>
+    <th class="p-2">Actions</th>
+</tr>
+
+{% for name, conf in conns.items() %}
+<tr class="border-b">
+    <td class="p-2">{{ name }}</td>
+    <td class="p-2">
+        Local: {{ conf.local_addrs }} → Remote: {{ conf.remote_addrs }}
+    </td>
+    <td class="p-2 space-x-2">
+        <a href="/edit/{{name}}" class="text-blue-600">Modifier</a>
+        <a href="/delete/{{name}}" class="text-red-600">Supprimer</a>
+        <a href="/action/{{name}}/up" class="text-green-600">↑</a>
+        <a href="/action/{{name}}/down" class="text-orange-600">↓</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2 class="text-xl font-bold mt-6">Statut live</h2>
+<pre id="status" class="bg-black text-green-400 p-4 rounded h-64 overflow-auto"></pre>
+{% endblock %}
