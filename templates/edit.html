@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Éditer {{ name }}</h3>
+
+<form method="POST">
+<div class="row">
+
+<div class="col-md-6">
+<h4>IKE</h4>
+<input class="form-control mb-2" name="local" placeholder="Adresse locale"
+       value="{{ conn.local_addrs[0] if conn.local_addrs else '' }}">
+
+<input class="form-control mb-2" name="remote" placeholder="Adresse distante"
+       value="{{ conn.remote_addrs[0] if conn.remote_addrs else '' }}">
+
+<input class="form-control mb-2" name="local_id" placeholder="Local ID"
+       value="{{ conn.local.id if conn.local else '' }}">
+
+<input class="form-control mb-2" name="remote_id" placeholder="Remote ID"
+       value="{{ conn.remote.id if conn.remote else '' }}">
+
+<input class="form-control mb-2" name="ike_proposals" placeholder="IKE proposals"
+       value="{{ conn.proposals[0] if conn.proposals else 'aes256-sha256-modp2048' }}">
+</div>
+
+<div class="col-md-6">
+<h4>CHILD SA</h4>
+<input class="form-control mb-2" name="child_name" placeholder="Nom du CHILD"
+       value="{{ conn.children.keys()|list|first if conn.children else 'child0' }}">
+
+<input class="form-control mb-2" name="esp_proposals" placeholder="ESP proposals"
+       value="aes256-sha256">
+</div>
+
+</div>
+
+<button class="btn btn-primary mt-3">Enregistrer</button>
+</form>
+{% endblock %}

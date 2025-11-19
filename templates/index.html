@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h3>Connexions IPsec</h3>
+<a class="btn btn-success mb-3" href="{{ url_for('edit', name='nouvelle') }}">+ Nouvelle connexion</a>
+
+<table class="table table-striped">
+<tr>
+<th>Nom</th><th>Local</th><th>Remote</th><th>Actions</th>
+</tr>
+{% for name, c in conns.items() %}
+<tr>
+<td>{{ name }}</td>
+<td>{{ c.local_addrs[0] }}</td>
+<td>{{ c.remote_addrs[0] }}</td>
+<td>
+    <a href="{{url_for('start',name=name)}}" class="btn btn-sm btn-success">Start</a>
+    <a href="{{url_for('stop',name=name)}}" class="btn btn-sm btn-warning">Stop</a>
+    <a href="{{url_for('edit',name=name)}}" class="btn btn-sm btn-info">Éditer</a>
+    <a href="{{url_for('delete',name=name)}}" class="btn btn-sm btn-danger">Supprimer</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>SA Actives</h3>
+<pre>{{ sas | tojson(indent=2) }}</pre>
+
+{% endblock %}

@@ -1,0 +1,4 @@
+# sudo apt install libpam0g-dev
+vici
+flask
+python-pam
